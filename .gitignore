@@ -1,0 +1,19 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local database
+database/lab.db
+
+# Test and coverage output
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Environment files
+.env
+.env.*
