@@ -11,6 +11,24 @@ class SecureDatabaseTests(unittest.TestCase):
     def test_username_too_short(self):
         self.assertFalse(validate_username("ab"))
 
+
+    def test_none_username_is_rejected(self):
+        self.assertFalse(validate_username(None))
+
+    def test_non_string_username_is_rejected(self):
+        for value in (123, True, [], {}):
+            with self.subTest(value=value):
+                self.assertFalse(validate_username(value))
+
+    def test_minimum_valid_username_length(self):
+        self.assertTrue(validate_username("abc"))
+
+    def test_maximum_valid_username_length(self):
+        self.assertTrue(validate_username("a" * 30))
+
+    def test_username_exceeding_maximum_length(self):
+        self.assertFalse(validate_username("a" * 31))
+
     def test_username_with_special_characters(self):
         self.assertFalse(validate_username("alice'"))
 
